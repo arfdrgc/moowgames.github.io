@@ -4578,3 +4578,28 @@ ul,li{
 		color: #ffffff;
 		padding: 10px 30px;
 	}
+
+/*** 
+
+====================================================================
+	Our Games Gallery (index.html #games): icon grid, hover description, store icons
+====================================================================
+
+***/
+
+#games .game-grid{font-size:0;}
+#games .game-grid .column{float:none;display:inline-block;vertical-align:top;font-size:15px;margin-bottom:30px;}
+#games .game-tile .inner-box{border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.12);}
+#games .game-tile .overlay-box .inner-content{padding:18px;}
+#games .game-desc{font-size:13px;line-height:1.5em;color:#444;margin:0 0 14px;
+    display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;}
+#games .game-links .theme-btn{padding:6px 14px;font-size:11px;margin:4px;background:#ad44ff;border-color:#ad44ff;color:#fff;}
+#games .game-links .theme-btn:hover{background:#fff;color:#ad44ff;}
+#games .game-tile .caption-box.style-two{padding:14px 4px 0;text-align:center;background:none;}
+#games .game-tile .caption-box.style-two:before{display:none;}
+#games .game-tile .caption-box h4{color:#fff;font-size:15px;line-height:20px;}
+#games .game-icons{min-height:26px;margin-top:8px;font-size:0;}
+#games .game-icons a{display:inline-block;margin:0 9px;color:#bbb;font-size:20px;line-height:24px;vertical-align:middle;transition:color .2s ease;}
+#games .game-icons a:hover{color:#ad44ff;}
+#games .game-icons .gp-icon{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;}
+@media (max-width:767px){ #games .game-desc{-webkit-line-clamp:4;} }
