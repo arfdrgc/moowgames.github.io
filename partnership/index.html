@@ -566,8 +566,17 @@ const GAMES = [
   { name: "Weapon Car Run", year: 2024, icon: "weapon_car_run_2", genre: "runner", status: "delisted" },
 ];
 
-// Not part of GAMES; shown in "Our Latest Games", and Sand Drop also leads the hero grid.
+// Not part of GAMES; shown in "Our Latest Games", and also lead the hero grid.
 const FEATURED_ONLY = [
+  { name: "Twisted Ring Jam: Untangle", icon: "twisted_ring_jam_icon", gp: GP("com.moowgames.twisted.ring.jam"),
+    credit: "Developed by MooW Games Studio. In partnership with iKame.",
+    desc: "Twisted Ring Jam: Untangle is a relaxing yet challenging puzzle game developed by MooW Games Studio in partnership with iKame. Players rotate interlocked rings, figure out how they connect, and set them free across 50 levels.",
+    stats: [{ value: "50", label: "Levels" }, { value: "4", label: "Features" }],
+    shots: [
+      { file: "twisted_ring_jam_shot_1.webp", w: 600, h: 1301, caption: "Level 8: symmetrical ring chain", alt: "Twisted Ring Jam gameplay, level 8: a symmetrical chain of interlocked colored rings and grey hooks below three colored pegs and a row of empty slots" },
+      { file: "twisted_ring_jam_shot_2.webp", w: 600, h: 1301, caption: "Level 9: stacked ring towers", alt: "Twisted Ring Jam gameplay, level 9: towers of interlocked blue, red, yellow, green and orange rings joined by grey hooks, below blue, red and yellow pegs" },
+      { file: "twisted_ring_jam_shot_3.webp", w: 600, h: 1301, caption: "Level 10: hard level", alt: "Twisted Ring Jam gameplay, level 10: a hard level with skull markers on a red background and a scattered tangle of colored rings and hooks" },
+    ] },
   { name: "Sand Drop: Sort Puzzle", icon: "sand_drop_icon", gp: GP("com.moowgames.sand.drop.sort.puzzle"),
     credit: "Developed by MooW Games Studio. In partnership with iKame.",
     desc: "Sand Drop: Sort Puzzle is a sand-art puzzle game developed by MooW Games Studio in partnership with iKame. Players solve picture-based challenges by extracting and sorting colored sand across 50 levels.",
@@ -580,7 +589,7 @@ const FEATURED_ONLY = [
     ] },
 ];
 
-const FEATURED = ["Sand Drop: Sort Puzzle", "Fishing Rush Crew", "Knit Match: Yarn Puzzle", "Sheep N Knit", "Marble Brick Blast"];
+const FEATURED = ["Twisted Ring Jam: Untangle", "Sand Drop: Sort Puzzle", "Fishing Rush Crew", "Knit Match: Yarn Puzzle", "Sheep N Knit", "Marble Brick Blast"];
 
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const icon = g => `assets/${g.icon}.webp`;
@@ -594,8 +603,9 @@ const CREDIT_PH = `<span class="ph">Add confirmed credit line describing each co
 document.querySelectorAll('[data-count="shipped"]').forEach(el => { el.textContent = GAMES.length; });
 document.querySelectorAll('[data-count="live"]').forEach(el => { el.textContent = live.length; });
 
-// Hero grid: Sand Drop first, then the live games. A game without a store link gets an unlinked tile.
-const TRAY = [FEATURED_ONLY.find(g => g.name === "Sand Drop: Sort Puzzle"), ...live];
+// Hero grid (3x3): the featured-only titles first, then the live games minus Color Hexa Puzzle to keep nine tiles.
+// A game without a store link gets an unlinked tile.
+const TRAY = [...FEATURED_ONLY, ...live.filter(g => g.name !== "Color Hexa Puzzle")];
 document.getElementById("tray").innerHTML = TRAY.map(g => {
   const img = `<img src="${icon(g)}" alt="${esc(g.name)}" width="240" height="240">`;
   const url = g.as || g.gp;
